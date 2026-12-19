@@ -3,7 +3,7 @@
 # 🪐 ORBIT ’26
 
 ### Organised by NUCLEUS Club
-#### In Association with the ICBS Department
+
 **St Joseph Engineering College, Mangaluru**
 
 ![Hackathon](https://img.shields.io/badge/ORBIT-2026-CCFF00?style=for-the-badge)
@@ -16,7 +16,7 @@
 
 ---
 
-## 🚀 About ORBIT ’26
+## About ORBIT ’26
 
 Welcome to **ORBIT ’26**, a hackathon organised exclusively for NUCLEUS Club members.
 
@@ -28,7 +28,7 @@ This repository will serve as the official starting point for every participatin
 
 ---
 
-## 🎯 Objectives
+## Objectives
 
 - Understand how real-world hackathons are conducted.
 - Develop innovative solutions to real-world problems.
@@ -41,7 +41,7 @@ This repository will serve as the official starting point for every participatin
 
 ---
 
-## 📅 Event Details
+## Event Details
 
 | Details | Information |
 |---------|-------------|
@@ -58,7 +58,7 @@ This repository will serve as the official starting point for every participatin
 
 ---
 
-## ⏳ Event Timeline
+## Event Timeline
 
 ### 19 December 2026 — Remote Kickoff
 
@@ -443,7 +443,7 @@ Command + Shift + .
 
 Open your existing project folder and copy the required files and folders into the newly created `project` folder.
 
-### ✅ Files and folders to copy
+### Files and folders to copy
 
 | File or Folder | Purpose |
 |----------------|---------|
@@ -811,7 +811,7 @@ Create a new branch for your next feature.
 
 ---
 
-## 📚 Basic Git Commands
+## Basic Git Commands
 
 | Command | Purpose |
 |---------|---------|
@@ -832,7 +832,7 @@ Create a new branch for your next feature.
 
 ---
 
-## 🛠️ Common Errors and Solutions
+## Common Errors and Solutions
 
 <details>
 <summary><b>Git is not recognised</b></summary>
@@ -938,7 +938,7 @@ Replace the example path with the affected folder's actual path.
 
 ---
 
-# 🤝 Mentoring Round
+#  Mentoring Round
 
 The mentoring round begins at **10:30 AM on 22 December 2026**.
 
@@ -1148,7 +1148,7 @@ Add your deployment link, if available.
 
 ---
 
-# ✅ Final Submission Checklist
+# Final Submission Checklist
 
 Before submitting your project, ensure that:
 
@@ -1169,7 +1169,7 @@ Before submitting your project, ensure that:
 
 ---
 
-## 💡 Important Guidelines
+##  Important Guidelines
 
 - Maintain regular commits throughout the hackathon.
 - Use meaningful commit messages.
@@ -1186,7 +1186,7 @@ Before submitting your project, ensure that:
 
 <div align="center">
 
-## 🌌 Let Your Ideas Enter ORBIT!
+## Let Your Ideas Enter ORBIT!
 
 Challenge yourself, explore new technologies, learn from your teammates
 and build something meaningful.
