@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/server.js",
     "seed": "node src/seed.js",
-    "test": "node --test"
+    "test": "node --test",
+    "dashboard": "node src/tesseract/index.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

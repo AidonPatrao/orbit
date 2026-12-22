@@ -1,75 +1,48 @@
+import exec from 'k6/execution';
 import http from 'k6/http';
 import { check, sleep } from 'k6';
+import { sessions, shopper } from './sessions.js';
 
 const BASE = __ENV.BASE_URL || 'http://localhost:3002';
-const PASSWORD = __ENV.TEST_USER_PASSWORD || 'test1234';
-const TRIAL = __ENV.TRIAL === '1';
+const trial = __ENV.TRIAL === '1';
 
-export const options = TRIAL
-  ? {
-      scenarios: {
-        trial: { executor: 'constant-vus', vus: 20, duration: '20s' },
-      },
-    }
-  : {
-      scenarios: {
-        add_to_cart: {
-          executor: 'ramping-vus',
-          startVUs: 10,
-          stages: [
-            { duration: '20s', target: 30 },
-            { duration: '40s', target: 60 },
-            { duration: '15s', target: 0 },
-          ],
-          exec: 'addToCart',
-        },
-        drop_purchase: {
-          executor: 'ramping-vus',
-          startVUs: 5,
-          stages: [
-            { duration: '20s', target: 20 },
-            { duration: '40s', target: 40 },
-            { duration: '15s', target: 0 },
-          ],
-          exec: 'buyDrop',
-        },
-      },
-    };
+export const options = {
+  scenarios: {
+    cart: {
+      executor: 'ramping-vus', exec: 'addToCart', startVUs: 0,
+      startTime: trial ? '2s' : '10s',
+      stages: trial ? [{ duration: '6s', target: 12 }] : [{ duration: '60s', target: 60 }],
+    },
+    purchases: {
+      executor: 'constant-vus', exec: 'buyDrop',
+      vus: trial ? 8 : 40, duration: trial ? '8s' : '70s',
+    },
+  },
+  thresholds: {
+    'http_req_duration{phase:baseline}': ['p(95)<1000'],
+    'http_req_duration{phase:mixed}': ['p(95)<1000'],
+    checks: ['rate>0.99'],
+  },
+};
 
-function login() {
-  const userNum = ((__VU - 1) % 2000) + 1;
-  const res = http.post(
-    `${BASE}/auth/login`,
-    JSON.stringify({ email: `user${userNum}@test.com`, password: PASSWORD }),
-    { headers: { 'Content-Type': 'application/json' } }
-  );
-  check(res, { 'login 200': (r) => r.status === 200 });
+export function setup() {
+  const accounts = sessions(BASE);
+  if (http.get(BASE + '/drops/current').status !== 200) throw Error('Limited Drop requires v2');
+  return accounts;
 }
 
-export function addToCart() {
-  login();
+export function addToCart(accounts) {
   const productId = Math.random() < 0.5 ? 1 : 2;
-  const res = http.post(
-    `${BASE}/cart/items`,
-    JSON.stringify({ productId, qty: 1, size: 'M' }),
-    { headers: { 'Content-Type': 'application/json' } }
-  );
-  check(res, { 'cart add ok': (r) => r.status === 201 });
+  const res = http.post(BASE + '/cart/items', JSON.stringify({ productId }), shopper(accounts));
+  check(res, { 'cart add ok': r => r.status === 201 });
   sleep(0.2);
 }
 
-export function buyDrop() {
-  login();
+export function buyDrop(accounts) {
   const dropId = Math.random() < 0.5 ? 1 : 2;
-  const res = http.post(`${BASE}/drops/${dropId}/purchase`, null);
-  check(res, { 'drop purchase ok': (r) => r.status === 201 || r.status === 409 });
+  const params = shopper(accounts);
+  params.tags.phase = Date.now() - exec.scenario.startTime < (trial ? 2000 : 10000) ? 'baseline' : 'mixed';
+  const res = http.post(BASE + '/drops/' + dropId + '/purchase', null, params);
+  check(res, { 'drop purchase ok': r => r.status === 201 });
   sleep(0.2);
-}
-
-export default function () {
-  if (Math.random() < 0.6) {
-    addToCart();
-  } else {
-    buyDrop();
-  }
 }

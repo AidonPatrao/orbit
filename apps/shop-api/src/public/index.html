@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit — Fest Supply</title>
+<link rel="stylesheet" href="/shop.css">
+<header>
+  <a href="/" class="logo">◎ ORBIT</a><a id="switch"></a>
+  <button id="account">Sign in</button><button class="dark" id="bag">Bag (0)</button>
+</header>
+<main>
+  <section class="hero">
+    <small id="edition">ORBIT / FEST SUPPLY</small>
+    <h1>Fest gear.</h1>
+    <p>Official merchandise for campus and beyond.</p>
+    <div id="drops"></div>
+  </section>
+  <aside aria-label="API timings"><output id="loginTime"></output><output id="requestTime"></output></aside>
+  <nav>
+    <input type="search" id="query" placeholder="Search the collection" aria-label="Search products">
+    <select id="category" aria-label="Category">
+      <option value="">All categories</option>
+      <option value="tees">Tees</option><option value="hoodies">Hoodies</option>
+      <option value="caps">Caps</option><option value="totes">Totes</option>
+      <option value="stickers">Stickers</option>
+    </select>
+    <select id="sort" aria-label="Sort">
+      <option value="">Featured</option><option value="newest">Newest</option>
+      <option value="price_asc">Price ↑</option><option value="price_desc">Price ↓</option>
+    </select>
+  </nav>
+  <div id="catalog">Loading collection…</div>
+  <footer><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></footer>
+</main>
+<dialog>
+  <button id="close" aria-label="Close">×</button>
+  <div id="panel"></div>
+  <p role="alert"></p>
+</dialog>
+<p id="error" role="alert"></p>
+<script type="module" src="/shop.js"></script>
+</html>

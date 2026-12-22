@@ -1,0 +1,9 @@
+{$LAB_HOST} {
+  encode gzip
+  header {
+    X-Content-Type-Options nosniff
+    X-Frame-Options DENY
+    Referrer-Policy no-referrer
+  }
+  reverse_proxy lab:3010
+}

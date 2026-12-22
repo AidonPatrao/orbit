@@ -1,0 +1,58 @@
+﻿*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090d15;--card:#101722;--border:#253144;--muted:#9caac1;--a:#8b9aff;--b:#42dfbe}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#13253960,transparent 55%),var(--bg);font:14px/1.55 system-ui,sans-serif;color:#f1f5ff;min-height:100vh;font-variant-numeric:tabular-nums}
+main,header{max-width:1420px;margin:auto;padding:0 4% 50px}
+header,.line,.legend,strong{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-block:22px;border-bottom:1px solid var(--border);color:var(--muted)}
+strong{font-size:21px;color:white;letter-spacing:-.7px}
+header svg,a,.best{color:var(--b)}
+small{font:12px monospace;letter-spacing:1px;margin-left:auto}
+.line{justify-content:space-between}
+.legend{font-size:13px}
+i{width:9px;height:9px;background:var(--a);border-radius:50%}
+i+i{background:var(--b)}
+h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1.5px;margin:30px 0}
+h2{font-size:20px;letter-spacing:-.45px;margin:26px 0 14px}
+form,article,section{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px;min-width:0}
+fieldset{display:grid;grid-template-columns:1.25fr 1.6fr repeat(4,1fr) 1.15fr;align-items:end;gap:12px;border:none;margin:0;padding:0;min-width:0}
+label,p,th,#details,.legend,.muted{color:var(--muted)}
+label{font-size:12px;font-weight:600;min-width:0}
+button,input,select{width:100%;border:1px solid #324059;border-radius:8px;background:#0b111c;color:white;padding:10px;height:43px;margin-top:7px;font:14px system-ui}
+button{cursor:pointer;background:var(--b);color:#03231e;font-weight:700;border:none}
+button:hover{filter:brightness(1.13)}
+#source{grid-column:1/-1;border-bottom:1px solid var(--border);padding-bottom:12px}
+#source:not([hidden]),#urls:not([hidden]){display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#source>label{flex:0 1 215px}
+#urls{flex:1 1 400px}
+#urls label{flex:1 1 220px}
+#hint{flex:1 1 260px;font-size:13px}
+#source:has(#urls:not([hidden])) #hint{flex-basis:100%;margin:0}
+fieldset:disabled{opacity:.55}
+section{margin-top:14px}
+#progress{background:#10212c;border-color:#244352}
+#details{margin-top:5px;font-size:13px}
+progress{width:100%;accent-color:var(--b);margin-top:10px}
+#error,#stop,.bad{color:#ff9898;overflow-wrap:anywhere}
+#stop{background:#371d2a;width:auto;margin:0;height:34px}
+.grid,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+h3{font-size:15px;margin:0 0 14px}
+.bar{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;margin:10px 0;font-size:13px}
+.track{background:#1c2738;border-radius:4px;overflow:hidden}
+.fill{background:currentColor;height:9px;border-radius:4px}
+.v1{color:var(--a)}.v2{color:var(--b)}
+.bar:hover .fill{filter:brightness(1.25)}
+article svg{width:100%;display:block;overflow:visible}
+text{font:12px system-ui;fill:var(--muted)}
+.tip{min-height:23px;font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow:auto}
+.empty{text-align:center;padding:60px 14px;background:radial-gradient(#30445d 1px,transparent 1px) 0 0/24px 24px}
+p{margin:8px 0}
+.ai{white-space:pre-wrap}
+@media(max-width:1050px){fieldset{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){fieldset{grid-template-columns:1fr 1fr}.grid,.cards{grid-template-columns:1fr}header span{display:none}.legend{margin-bottom:14px}article,section,form{padding:14px}.line h1{margin-bottom:5px}}
+.access{margin:0 0 14px}.access button,.access input{width:auto;max-width:100%}.access button{background:#1e3045;color:#c9d9ff;height:38px}.access input{height:38px}
+#remote{grid-column:1/-1} #urls input{border-color:var(--b)} #details{overflow-wrap:anywhere} @media(min-width:1051px){fieldset:has(#urls:not([hidden])){grid-template-columns:repeat(5,1fr)}}

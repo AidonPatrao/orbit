@@ -1,0 +1,9 @@
+**
+!apps/
+!apps/shop-api/
+!apps/shop-api/src/
+!apps/shop-api/src/**
+!apps/shop-api/package*.json
+!loadtests/
+!loadtests/dashboard.js
+!loadtests/sessions.js

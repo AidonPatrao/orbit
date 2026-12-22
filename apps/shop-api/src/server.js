@@ -1,5 +1,6 @@
 import cookieParser from 'cookie-parser';
 import express from 'express';
+import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import {
   AUTH_COOKIE,
@@ -57,6 +58,7 @@ async function getOrCreateCart(client, userId) {
 
 export function createApp() {
   const app = express();
+  app.use(express.static(fileURLToPath(new URL('./public/', import.meta.url))));
   app.use(express.json());
   app.use(cookieParser());
   app.use(metricsMiddleware);

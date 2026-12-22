@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { requireAdmin, requireAuth, signToken } from '../src/auth.js';
+import { AUTH_COOKIE, requireAdmin, requireAuth, signToken } from '../src/auth.js';
 import {
   getMetricsSnapshot,
   isLocalAddress,
@@ -81,7 +81,7 @@ test('auth middleware verifies JWT cookie and enforces admin role', () => {
   });
   assert.equal(noCookieRes.statusCode, 401);
 
-  const reqUser = { cookies: { token: userToken } };
+  const reqUser = { cookies: { [AUTH_COOKIE]: userToken } };
   let authed = false;
   requireAuth(reqUser, makeRes(), () => {
     authed = true;
@@ -90,13 +90,13 @@ test('auth middleware verifies JWT cookie and enforces admin role', () => {
   assert.equal(reqUser.user.email, 'user7@test.com');
 
   const forbiddenRes = makeRes();
-  requireAdmin({ cookies: { token: userToken } }, forbiddenRes, () => {
+  requireAdmin({ cookies: { [AUTH_COOKIE]: userToken } }, forbiddenRes, () => {
     assert.fail('should not allow non-admin');
   });
   assert.equal(forbiddenRes.statusCode, 403);
 
   let adminPassed = false;
-  requireAdmin({ cookies: { token: adminToken } }, makeRes(), () => {
+  requireAdmin({ cookies: { [AUTH_COOKIE]: adminToken } }, makeRes(), () => {
     adminPassed = true;
   });
   assert.equal(adminPassed, true);

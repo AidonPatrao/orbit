@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesseract · Performance lab</title>
+<link rel="stylesheet" href="lab.css">
+<header><strong><svg width="32" height="34" viewBox="0 0 32 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 2 30 10V24L16 32 2 24V10Z M2 10 16 18 30 10 M16 18V32 M9 14V21L23 13V20L16 24 9 21 M9 14 16 10 23 13"/></svg>Tesseract</strong><span>Performance lab</span><small>LOCAL / K6</small></header>
+<main>
+<div class="line"><h1>Test your API</h1><div class="legend"><i></i>V1 · Baseline <i></i>V2 · Release</div></div>
+<div class="line access"><div id="gate" hidden><input id="code" type="password" placeholder="Judge code" aria-label="Judge code"> <button id="connect">Connect</button></div><button id="compare" hidden>Compare saved runs</button><button id="backup">View recorded comparison</button></div>
+<form>
+<fieldset>
+<p id="remote" hidden>To test URLs on your computer, start the local runner and <a href="http://127.0.0.1:3010/">open the local dashboard</a>.</p>
+<div id="source">
+<label>Test source<select id="mode"><option value="local">My localhost URLs</option><option value="demo">Isolated demo shop</option></select></label>
+<div id="urls">
+<label>V1 localhost URL<input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="v1" placeholder="Paste your localhost URL here"></label>
+<label>V2 localhost URL (optional)<input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="v2" placeholder="Paste a second URL to compare"></label>
+</div>
+<p id="hint">Paste one URL to test it or two to compare.</p>
+</div>
+<label>Target<select name="version"><option value="both">Compare both</option><option value="v1">V1 only</option><option value="v2">V2 only</option></select></label>
+<label>Scenario<select name="scenario"><option value="browse">Browse & search</option><option value="orders">Browse & orders</option><option value="checkout">Login to checkout</option><option value="login">Login storm</option><option value="drop">Limited drop · V2</option></select></label>
+<label>Virtual users<input name="users" type="number" list="levels" min="1" max="1000" value="20" required></label>
+<datalist id="levels"><option>20</option><option>50</option><option>100</option><option>200</option><option>500</option><option>1000</option></datalist>
+<label>Duration (s)<input type="number" name="duration" min="5" max="300" value="15" required></label>
+<label>P95 limit (ms)<input name="p95" type="number" min="10" max="30000" value="1000" required></label>
+<label>Error limit (%)<input name="errors" type="number" min="0" max="99" value="5" step=".1" required></label>
+<button>▶ &nbsp; Run test</button>
+</fieldset>
+</form>
+<section id="progress">
+<div class="line"><b id="status" role="status">Connecting…</b><button hidden id="stop">■ Stop test</button><a hidden id="json" download="tesseract.json">Export JSON ↓</a></div>
+<progress hidden></progress>
+<div id="details"></div>
+</section>
+<p id="error" role="alert"></p>
+<div id="report"></div>
+</main>
+<script src="config.js"></script>
+<script type="module" src="lab.js?urls=2"></script>
+</html>

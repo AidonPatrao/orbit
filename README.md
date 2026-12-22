@@ -1,3 +1,5 @@
+[Tesseract dashboard, local setup and judge deployment](TESSERACT.md)
+
 <div align="center">
 
 # 🪐 ORBIT ’26

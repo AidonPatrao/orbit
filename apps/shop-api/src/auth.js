@@ -2,7 +2,8 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { config } from './config.js';
 
-export const AUTH_COOKIE = 'token';
+// Browsers share cookies across ports on the same host.
+export const AUTH_COOKIE = `token_${config.version}`;
 
 export async function hashPassword(password) {
   return bcrypt.hash(password, config.bcryptCost);

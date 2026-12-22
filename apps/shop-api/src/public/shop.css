@@ -1,0 +1,45 @@
+﻿* { box-sizing:border-box }
+body { margin:auto; padding:0 5% 40px; max-width:1500px; font:16px Arial,sans-serif; color:#171721; background:#fafaf7; --accent:#c5bbff }
+body.v2 { --accent:#cefb64 }
+header,nav,footer,.row { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+header,nav { padding:24px 0 }
+a { color:inherit }
+.logo { font-weight:1000; font-size:25px; letter-spacing:-1px; text-decoration:none }
+#switch { margin-right:auto; font-size:14px }
+button,input,select { background:white; border:1px solid #dcdce1; padding:12px 16px; font:inherit; border-radius:12px; min-width:0 }
+button,select { cursor:pointer }
+button { font-weight:bold }
+.dark { background:#171721; color:white; border-color:transparent }
+button:hover:not(:disabled) { background:var(--accent); color:black; border-color:#171721 }
+button:disabled { opacity:.5; cursor:default }
+.hero { background:var(--accent); padding:4%; position:relative; isolation:isolate; overflow:hidden; border-radius:24px }
+.hero:after { content:""; position:absolute; z-index:-1; width:49%; aspect-ratio:2; right:-3%; top:10%; transform:rotate(-25deg); border-radius:100%; border:2vw solid; box-shadow:0 0 0 1vw var(--accent),0 0 0 2vw,0 0 0 3vw var(--accent),0 0 0 3.5vw }
+aside { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:16px; color:#504e61; font:13px monospace }
+output:empty { display:none }
+small { text-transform:uppercase; font:bold 13px monospace; letter-spacing:1px }
+h1 { font-size:clamp(46px,8vw,118px); letter-spacing:-.08em; margin:12px 0; line-height:1 }
+#query,.grow { flex:1 }
+#catalog { display:grid; grid-template-columns:repeat(4,1fr); gap:28px 16px }
+article { display:flex; flex-direction:column; gap:10px }
+article button { margin-top:auto }
+svg { width:100%; border-radius:18px }
+footer { justify-content:center; margin:32px auto }
+dialog { width:min(94%,460px); border:none; padding:26px; border-radius:20px; overflow-wrap:anywhere }
+dialog::backdrop { background:#15152188 }
+#close { float:right; padding:5px 10px }
+form { display:grid; gap:12px }
+.row { justify-content:space-between; margin:16px 0 }
+hr { border:0; border-top:1px solid #ddd }
+[role=alert] { color:#a21a15 }
+#error:not(:empty) { position:fixed; bottom:10px; background:white; padding:15px }
+@media(max-width:900px) { #catalog { grid-template-columns:repeat(3,1fr) } }
+@media(max-width:660px) {
+  #catalog { grid-template-columns:repeat(2,1fr); gap:20px 10px }
+  #query { flex-basis:100% }
+  select { flex:1 }
+  button,select { font-size:14px; padding:10px }
+  .hero:after { right:-15%; top:-6% }
+  .hero { padding:24px 14px }
+  .logo { font-size:19px }
+  header { gap:6px }
+}
