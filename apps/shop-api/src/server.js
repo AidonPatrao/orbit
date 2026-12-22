@@ -580,7 +580,14 @@ export function createApp() {
 const isMain = process.argv[1]?.endsWith('server.js');
 if (isMain) {
   ensureSchema()
-    .then(() => {
+    .then(async () => {
+      if (process.env.AUTO_SEED === 'true') {
+        const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM users');
+        if (rows[0].count === 0) {
+          const summary = await seedDatabase();
+          console.log(`Auto-seeded ${config.version}:`, summary);
+        }
+      }
       const app = createApp();
       app.listen(config.port, () => {
         console.log(

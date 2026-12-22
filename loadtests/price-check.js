@@ -17,16 +17,22 @@ export const options = TRIAL
       duration: __ENV.DURATION || '30s',
     };
 
+let loggedIn = false;
+
 export default function () {
   const userNum = ((__VU - 1) % 2000) + 1;
   const headers = { 'Content-Type': 'application/json' };
 
-  const login = http.post(
-    `${BASE}/auth/login`,
-    JSON.stringify({ email: `user${userNum}@test.com`, password: PASSWORD }),
-    { headers }
-  );
-  check(login, { 'login 200': (r) => r.status === 200 });
+  if (!loggedIn) {
+    const login = http.post(
+      `${BASE}/auth/login`,
+      JSON.stringify({ email: `user${userNum}@test.com`, password: PASSWORD }),
+      { headers }
+    );
+    if (check(login, { 'login 200': (r) => r.status === 200 })) {
+      loggedIn = true;
+    }
+  }
 
   http.post(
     `${BASE}/cart/items`,
@@ -36,6 +42,7 @@ export default function () {
   http.post(`${BASE}/cart/promo`, JSON.stringify({ code: PROMO }), { headers });
 
   const cart = http.get(`${BASE}/cart`);
+  if (cart.status === 401) loggedIn = false;
   check(cart, {
     'cart 200': (r) => r.status === 200,
     'expected promo total': (r) => {

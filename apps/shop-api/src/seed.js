@@ -100,16 +100,18 @@ export async function seedDatabase() {
     );
 
     // Seed enough historical orders that the missing orders.user_id index in v1 shows up under load.
+    const nowMs = Date.now();
     const orderRows = [];
     for (let u = 1; u <= config.userCount; u++) {
       for (let k = 0; k < 5; k++) {
-        orderRows.push([u, 1999 + k * 500, 'confirmed']);
+        const createdAt = new Date(nowMs - ((u * 5 + k) * 60_000));
+        orderRows.push([u, 1999 + k * 500, 'confirmed', createdAt]);
       }
     }
     await insertBatch(
       client,
       'orders',
-      ['user_id', 'total_cents', 'status'],
+      ['user_id', 'total_cents', 'status', 'created_at'],
       orderRows,
       1000
     );

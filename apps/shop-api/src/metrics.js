@@ -20,7 +20,8 @@ function sampleRuntimeStats() {
     const cpuDelta = process.cpuUsage(lastCpu);
     const cpuMs = (cpuDelta.user + cpuDelta.system) / 1000;
     cachedCpuPercent = Number(Math.min(100, (cpuMs / elapsedMs) * 100).toFixed(1));
-    cachedLagMs = Number((loopDelay.percentile(95) / 1e6).toFixed(1));
+    // Use max lag over the sampling window so brief sync event-loop stalls aren't hidden by idle ticks.
+    cachedLagMs = Number((loopDelay.max / 1e6).toFixed(1));
     loopDelay.reset();
     lastCpu = process.cpuUsage();
     lastTime = now;

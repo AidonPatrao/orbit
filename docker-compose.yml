@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: postgres
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./docker/init-dbs.sql:/docker-entrypoint-initdb.d/init-dbs.sql:ro
@@ -27,6 +27,7 @@ services:
       CART_LOCK_DELAY_MS: 80
       DB_POOL_MAX: 5
       BCRYPT_COST: 14
+      AUTO_SEED: "true"
       JWT_SECRET: dev-demo-secret-change-me
     ports:
       - "3001:3001"
@@ -45,6 +46,7 @@ services:
       CART_LOCK_DELAY_MS: 80
       DB_POOL_MAX: 10
       BCRYPT_COST: 14
+      AUTO_SEED: "true"
       JWT_SECRET: dev-demo-secret-change-me
     ports:
       - "3002:3002"

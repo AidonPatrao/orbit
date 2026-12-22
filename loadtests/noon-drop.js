@@ -36,32 +36,38 @@ export const options = TRIAL
       },
     };
 
-function login() {
+let loggedIn = false;
+
+function ensureLogin() {
+  if (loggedIn) return;
   const userNum = ((__VU - 1) % 2000) + 1;
   const res = http.post(
     `${BASE}/auth/login`,
     JSON.stringify({ email: `user${userNum}@test.com`, password: PASSWORD }),
     { headers: { 'Content-Type': 'application/json' } }
   );
-  check(res, { 'login 200': (r) => r.status === 200 });
+  const ok = check(res, { 'login 200': (r) => r.status === 200 });
+  if (ok) loggedIn = true;
 }
 
 export function addToCart() {
-  login();
+  ensureLogin();
   const productId = Math.random() < 0.5 ? 1 : 2;
   const res = http.post(
     `${BASE}/cart/items`,
     JSON.stringify({ productId, qty: 1, size: 'M' }),
     { headers: { 'Content-Type': 'application/json' } }
   );
+  if (res.status === 401) loggedIn = false;
   check(res, { 'cart add ok': (r) => r.status === 201 });
   sleep(0.2);
 }
 
 export function buyDrop() {
-  login();
+  ensureLogin();
   const dropId = Math.random() < 0.5 ? 1 : 2;
   const res = http.post(`${BASE}/drops/${dropId}/purchase`, null);
+  if (res.status === 401) loggedIn = false;
   check(res, { 'drop purchase ok': (r) => r.status === 201 || r.status === 409 });
   sleep(0.2);
 }

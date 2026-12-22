@@ -24,21 +24,28 @@ export const options = TRIAL
       },
     };
 
-export default function () {
-  const userNum = ((__VU - 1) % 2000) + 1;
-  const headers = { 'Content-Type': 'application/json' };
+let loggedIn = false;
 
-  const login = http.post(
-    `${BASE}/auth/login`,
-    JSON.stringify({ email: `user${userNum}@test.com`, password: PASSWORD }),
-    { headers }
-  );
-  check(login, { 'login 200': (r) => r.status === 200 });
+export default function () {
+  if (!loggedIn) {
+    const userNum = ((__VU - 1) % 2000) + 1;
+    const headers = { 'Content-Type': 'application/json' };
+    const login = http.post(
+      `${BASE}/auth/login`,
+      JSON.stringify({ email: `user${userNum}@test.com`, password: PASSWORD }),
+      { headers }
+    );
+    if (check(login, { 'login 200': (r) => r.status === 200 })) {
+      loggedIn = true;
+    }
+  }
 
   http.get(`${BASE}/products`);
   http.get(
     Math.random() < 0.7 ? `${BASE}/search?q=Merch` : `${BASE}/products/trending`
   );
-  http.get(`${BASE}/orders`);
+  const orders = http.get(`${BASE}/orders`);
+  if (orders.status === 401) loggedIn = false;
+  check(orders, { 'orders 200': (r) => r.status === 200 });
   sleep(1);
 }
