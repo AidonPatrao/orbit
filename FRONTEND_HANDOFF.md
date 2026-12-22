@@ -7,7 +7,21 @@ All endpoint paths, request bodies, status codes, and response shapes below matc
 
 ---
 
-## 1. Running the Backend
+## 1. Seeded Accounts, Passwords & Roles
+
+All accounts below are auto-seeded by [apps/shop-api/src/seed.js](apps/shop-api/src/seed.js) (defaults from [apps/shop-api/src/config.js](apps/shop-api/src/config.js)) when `AUTO_SEED=true` and `users` is empty:
+
+| Email(s) | Password | `role` | Env Var Override | Purpose & Access |
+| --- | --- | --- | --- | --- |
+| `user1@test.com` … `user2000@test.com` | `test1234` | `user` | `TEST_USER_PASSWORD` | **Shoppers** — used by the storefront and k6 load tests. Can browse, search, manage their own cart, apply promos, check out, view their own orders, and purchase v2 limited drops (`POST /drops/:id/purchase`). Blocked (`403`) from `POST /admin/reset`. |
+| `admin@test.com` | `admin1234` | `admin` | `ADMIN_PASSWORD` | **Operational / Testing Admin (NOT a vendor)** — has all authenticated shopper access **plus** `POST /admin/reset` (`requireAdmin`), which reseeds the database to a clean baseline before load-test runs. |
+| *(Newly registered via `POST /auth/register`)* | *(User chosen, min 6 chars)* | `user` | — | Same shopper role and permissions as `user1`…`user2000`. |
+
+> **No vendor role yet:** Vendor price-match / market-analysis accounts and endpoints are deferred to a separate agent later.
+
+---
+
+## 2. Running the Backend & Branches
 
 ```bash
 docker compose up --build -d
@@ -16,19 +30,21 @@ docker compose up --build -d
 - **v1 API:** `http://localhost:3001` (`APP_VERSION=v1`, `LOGIN_MODE=slow_async`, `PRICING_MODE=buggy`, `DB_POOL_MAX=5`, `CART_LOCK_DELAY_MS=80`)
 - **v2 API:** `http://localhost:3002` (`APP_VERSION=v2`, `LOGIN_MODE=slow_sync`, `PRICING_MODE=fixed`, `DB_POOL_MAX=10`, `CART_LOCK_DELAY_MS=80`)
 - **Postgres 16:** host `localhost:5433` (containers connect to `db:5432`; separate DBs `shop_v1` and `shop_v2`)
-- **Auto-seeding:** Both containers set `AUTO_SEED=true` and seed automatically if `users` is empty:
-  - `2000` shopper accounts: `user1@test.com` … `user2000@test.com` / password **`test1234`** (`role: "user"`)
-  - `1` operational admin (for `POST /admin/reset` only, not a vendor): `admin@test.com` / password **`admin1234`** (`role: "admin"`)
+- **Repo branches:**
+  - `feat/backend-api-latency` — unified feature-flagged codebase used to run **both** `api-v1` and `api-v2` side-by-side via Docker Compose.
+  - `v1` — isolated v1 code snapshot.
+  - `v2` — isolated v2 code snapshot (`git diff v1 v2` shows only the 4 planted findings).
+- **Other seeded demo data (both DBs):**
   - `3000` products (`categories`: `tees`, `hoodies`, `caps`, `stickers`, `totes`)
   - Hot products & active drops (IDs **`1`** and **`2`**):
     - `1`: `ORBIT Limited Noon Drop Tee` (`1999` cents, stock `5000`)
     - `2`: `ORBIT Collector Hoodie` (`4499` cents, stock `5000`)
-  - `10000` seeded orders (5 per shopper)
+  - `10000` seeded orders (5 per shopper, staggered `created_at` timestamps)
   - Promo codes: **`FEST10`** (`10%`, active), **`FEST20`** (`20%`, active), **`EXPIRED`** (`50%`, inactive)
 
 ---
 
-## 2. Important: Cookies & Vite Proxy (No CORS Headers on Backend)
+## 3. Important: Cookies & Vite Proxy (No CORS Headers on Backend)
 
 The backend **does not enable CORS** and stores the JWT (15 min expiry) in an **`httpOnly`, `sameSite: 'lax'`** cookie named `token`.
 If the React app runs on `http://localhost:5173`, configure a **Vite dev proxy** so requests are same-origin and cookies flow automatically (always send `credentials: 'include'` or same-origin `fetch`):
@@ -57,7 +73,7 @@ This also lets the UI include a clean **v1 / v2 switcher** (changing the API bas
 
 ---
 
-## 3. v1 vs v2 Differences the UI Should Handle Gracefully
+## 4. v1 vs v2 Differences the UI Should Handle Gracefully
 
 | Area | v1 (`:3001`) | v2 (`:3002`) | UI Impact |
 | --- | --- | --- | --- |
@@ -69,7 +85,7 @@ This also lets the UI include a clean **v1 / v2 switcher** (changing the API bas
 
 ---
 
-## 4. Complete API Contract
+## 5. Complete API Contract
 
 All payloads and responses are JSON. Prices are integer **cents** (`price_cents`, `subtotalCents`, `discountCents`, `totalCents`, `total_cents`, `unit_price_cents`). Watch the mixed casing: DB row fields are `snake_case`, computed/wrapper fields are `camelCase` — exact shapes below.
 
@@ -131,7 +147,7 @@ Errors follow `{ "error": "<message>" }`.
 
 ---
 
-## 5. Planned Pages (from Backend Spec §8)
+## 6. Planned Pages (from Backend Spec §8)
 
 1. **Store:** Product grid, search bar, category filter, sort selector, pagination, trending strip, login/register modal, optional v1/v2 switcher.
    - Calls: `GET /version`, `GET /products`, `GET /search?q=`, `GET /products/trending`, `/auth/*`
