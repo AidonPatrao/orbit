@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init-dbs.sql:/docker-entrypoint-initdb.d/init-dbs.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api-v1:
+    build: ./apps/shop-api
+    environment:
+      APP_VERSION: v1
+      PORT: 3001
+      DATABASE_URL: postgres://postgres:postgres@db:5432/shop_v1
+      LOGIN_MODE: slow_async
+      PRICING_MODE: buggy
+      CART_LOCK_DELAY_MS: 80
+      DB_POOL_MAX: 5
+      BCRYPT_COST: 14
+      JWT_SECRET: dev-demo-secret-change-me
+    ports:
+      - "3001:3001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api-v2:
+    build: ./apps/shop-api
+    environment:
+      APP_VERSION: v2
+      PORT: 3002
+      DATABASE_URL: postgres://postgres:postgres@db:5432/shop_v2
+      LOGIN_MODE: slow_sync
+      PRICING_MODE: fixed
+      CART_LOCK_DELAY_MS: 80
+      DB_POOL_MAX: 10
+      BCRYPT_COST: 14
+      JWT_SECRET: dev-demo-secret-change-me
+    ports:
+      - "3002:3002"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

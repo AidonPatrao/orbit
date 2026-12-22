@@ -1,0 +1,2 @@
+CREATE DATABASE shop_v1;
+CREATE DATABASE shop_v2;
