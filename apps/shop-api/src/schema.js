@@ -1,4 +1,3 @@
-import { config } from './config.js';
 import { pool } from './db.js';
 
 const BASE_SCHEMA_SQL = `
@@ -76,12 +75,6 @@ CREATE TABLE IF NOT EXISTS drops (
 export async function ensureSchema(client = pool) {
   await client.query(BASE_SCHEMA_SQL);
 
-  // Finding 4: missing index on orders.user_id in v1, present in v2.
-  if (config.version === 'v2') {
-    await client.query(
-      'CREATE INDEX IF NOT EXISTS idx_orders_user_id ON orders(user_id)'
-    );
-  } else {
-    await client.query('DROP INDEX IF EXISTS idx_orders_user_id');
-  }
+  // Finding 4 (v1): missing index on orders.user_id.
+  await client.query('DROP INDEX IF EXISTS idx_orders_user_id');
 }

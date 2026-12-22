@@ -24,25 +24,10 @@ function makeRes() {
   };
 }
 
-test('pricing fixed mode applies promo once and rounds at the end', () => {
-  const result = calculateCartTotals(
-    [
-      { product_id: 1, price_cents: 1999, qty: 1 },
-      { product_id: 2, price_cents: 333, qty: 1 },
-    ],
-    20,
-    'fixed'
-  );
-  assert.equal(result.subtotalCents, 2332);
-  assert.equal(result.discountCents, 466);
-  assert.equal(result.totalCents, 1866);
-});
-
-test('pricing buggy mode double-discounts and rounds per line (Finding 2)', () => {
+test('v1 pricing double-discounts and rounds per line (Finding 2)', () => {
   const result = calculateCartTotals(
     [{ product_id: 1, price_cents: 1999, qty: 1 }],
-    20,
-    'buggy'
+    20
   );
   // 1999 * 0.8 = 1599.2 -> 1599; second 20% off -> round(319.8)=320 -> 1279
   assert.equal(result.subtotalCents, 1999);
