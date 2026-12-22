@@ -24,30 +24,17 @@ function makeRes() {
   };
 }
 
-test('pricing fixed mode applies promo once and rounds at the end', () => {
+test('v2 pricing applies promo once and rounds at the end (Finding 2)', () => {
   const result = calculateCartTotals(
     [
       { product_id: 1, price_cents: 1999, qty: 1 },
       { product_id: 2, price_cents: 333, qty: 1 },
     ],
-    20,
-    'fixed'
+    20
   );
   assert.equal(result.subtotalCents, 2332);
   assert.equal(result.discountCents, 466);
   assert.equal(result.totalCents, 1866);
-});
-
-test('pricing buggy mode double-discounts and rounds per line (Finding 2)', () => {
-  const result = calculateCartTotals(
-    [{ product_id: 1, price_cents: 1999, qty: 1 }],
-    20,
-    'buggy'
-  );
-  // 1999 * 0.8 = 1599.2 -> 1599; second 20% off -> round(319.8)=320 -> 1279
-  assert.equal(result.subtotalCents, 1999);
-  assert.equal(result.totalCents, 1279);
-  assert.ok(result.totalCents < 1599);
 });
 
 test('metrics snapshot matches spec shape and local address check', () => {
@@ -102,22 +89,25 @@ test('auth middleware verifies JWT cookie and enforces admin role', () => {
   assert.equal(adminPassed, true);
 });
 
-test('v1 app does not mount drop endpoints', async () => {
+test('v2 app mounts drop endpoints and reports v2', async () => {
   const app = createApp();
   const server = app.listen(0);
   const { port } = server.address();
   try {
     const versionRes = await fetch(`http://127.0.0.1:${port}/version`);
     assert.equal(versionRes.status, 200);
-    assert.deepEqual(await versionRes.json(), { version: 'v1' });
+    assert.deepEqual(await versionRes.json(), { version: 'v2' });
 
-    const dropRes = await fetch(`http://127.0.0.1:${port}/drops/current`);
-    assert.equal(dropRes.status, 404);
+    const routes = app._router.stack
+      .filter((layer) => layer.route)
+      .map((layer) => `${Object.keys(layer.route.methods)[0].toUpperCase()} ${layer.route.path}`);
+    assert.ok(routes.includes('GET /drops/current'));
+    assert.ok(routes.includes('POST /drops/:id/purchase'));
 
     const metricsRes = await fetch(`http://127.0.0.1:${port}/metrics`);
     assert.equal(metricsRes.status, 200);
     const metrics = await metricsRes.json();
-    assert.equal(metrics.version, 'v1');
+    assert.equal(metrics.version, 'v2');
   } finally {
     server.close();
   }

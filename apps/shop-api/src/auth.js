@@ -8,12 +8,9 @@ export async function hashPassword(password) {
   return bcrypt.hash(password, config.bcryptCost);
 }
 
-// Finding 1: v1 uses slow async compare; v2 uses sync compare that blocks the event loop.
+// Finding 1 (v2): synchronous bcrypt compare blocks the event loop under concurrency.
 export async function verifyPassword(password, hash) {
-  if (config.loginMode === 'slow_sync') {
-    return bcrypt.compareSync(password, hash);
-  }
-  return bcrypt.compare(password, hash);
+  return bcrypt.compareSync(password, hash);
 }
 
 export function signToken(user) {
